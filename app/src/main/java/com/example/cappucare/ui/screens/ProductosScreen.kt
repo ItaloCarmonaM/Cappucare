@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.cappucare.navigation.Screen
+import com.example.cappucare.ui.components.AvisoCache
 import com.example.cappucare.ui.components.CargandoCentrado
 import com.example.cappucare.ui.components.ErrorAnimado
 import com.example.cappucare.ui.components.ErrorConReintento
@@ -94,6 +95,7 @@ fun ProductosScreen(
     ) { padding ->
         Column(Modifier.padding(padding).padding(horizontal = 16.dp)) {
             Spacer(Modifier.height(8.dp))
+            AvisoCache(visible = estado.desdeCache)
             OutlinedTextField(
                 value = busqueda,
                 onValueChange = vm::onBusquedaChange,

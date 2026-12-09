@@ -33,8 +33,10 @@ class AlertasViewModel(
             _estado.update { it.copy(cargando = true, error = null) }
 
             repository.obtenerStockBajo()
-                .onSuccess { productos ->
-                    _estado.update { it.copy(productos = productos, cargando = false) }
+                .onSuccess { listado ->
+                    _estado.update {
+                        it.copy(productos = listado.productos, desdeCache = listado.desdeCache, cargando = false)
+                    }
                 }
                 .onFailure { error ->
                     // Se conservan los productos que ya se estaban mostrando

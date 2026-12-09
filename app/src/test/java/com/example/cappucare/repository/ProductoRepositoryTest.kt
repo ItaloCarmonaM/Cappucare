@@ -29,17 +29,17 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerProductos(null) } returns listOf(guantes, termometro)
 
-        val resultado = ProductoRepository(api).obtenerTodos()
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerTodos()
 
         resultado.isSuccess shouldBe true
-        resultado.getOrNull() shouldBe listOf(guantes, termometro)
+        resultado.getOrNull()?.productos shouldBe listOf(guantes, termometro)
     }
 
     "obtenerTodos sin conexión devuelve error con código 0" {
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerProductos(null) } throws IOException("sin red")
 
-        val resultado = ProductoRepository(api).obtenerTodos()
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerTodos()
 
         resultado.isFailure shouldBe true
         errorDe(resultado).codigo shouldBe 0
@@ -50,9 +50,9 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerProductos("termómetro") } returns listOf(termometro)
 
-        val resultado = ProductoRepository(api).buscar("  termómetro ")
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).buscar("  termómetro ")
 
-        resultado.getOrNull() shouldBe listOf(termometro)
+        resultado.getOrNull()?.productos shouldBe listOf(termometro)
         coVerify(exactly = 1) { api.obtenerProductos("termómetro") }
     }
 
@@ -60,16 +60,16 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerStockBajo() } returns listOf(termometro)
 
-        val resultado = ProductoRepository(api).obtenerStockBajo()
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerStockBajo()
 
-        resultado.getOrNull() shouldBe listOf(termometro)
+        resultado.getOrNull()?.productos shouldBe listOf(termometro)
     }
 
     "obtenerPorId devuelve el producto pedido" {
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerProducto(1) } returns guantes
 
-        val resultado = ProductoRepository(api).obtenerPorId(1)
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerPorId(1)
 
         resultado.getOrNull() shouldBe guantes
     }
@@ -78,7 +78,7 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerProducto(99) } throws HttpFalso.error(404, "El producto no existe")
 
-        val resultado = ProductoRepository(api).obtenerPorId(99)
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerPorId(99)
 
         resultado.isFailure shouldBe true
         errorDe(resultado).codigo shouldBe 404
@@ -90,7 +90,7 @@ class ProductoRepositoryTest : StringSpec({
         val nuevo = guantes.copy(id = 0)
         coEvery { api.crearProducto(nuevo) } returns guantes
 
-        val resultado = ProductoRepository(api).crear(nuevo)
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).crear(nuevo)
 
         resultado.getOrNull() shouldBe guantes
     }
@@ -99,7 +99,7 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.crearProducto(any()) } throws HttpFalso.error(409, "Este código ya está en uso")
 
-        val resultado = ProductoRepository(api).crear(guantes.copy(id = 0))
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).crear(guantes.copy(id = 0))
 
         resultado.isFailure shouldBe true
         errorDe(resultado).codigo shouldBe 409
@@ -111,7 +111,7 @@ class ProductoRepositoryTest : StringSpec({
         val editado = guantes.copy(nombre = "Guantes de nitrilo talla L")
         coEvery { api.actualizarProducto(1, editado) } returns editado
 
-        val resultado = ProductoRepository(api).actualizar(editado)
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).actualizar(editado)
 
         resultado.getOrNull() shouldBe editado
         coVerify(exactly = 1) { api.actualizarProducto(1, editado) }
@@ -121,7 +121,7 @@ class ProductoRepositoryTest : StringSpec({
         val api = mockk<InventarioApiService>()
         coEvery { api.obtenerStockBajo() } throws HttpFalso.error(500, "Error interno")
 
-        val resultado = ProductoRepository(api).obtenerStockBajo()
+        val resultado = ProductoRepository(api, mockk(relaxed = true)).obtenerStockBajo()
 
         errorDe(resultado).codigo shouldBe 500
         errorDe(resultado).message shouldBe "Error interno"

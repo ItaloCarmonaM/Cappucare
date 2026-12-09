@@ -33,7 +33,8 @@ class ProductoListaViewModelTest : StringSpec({
     beforeTest { Dispatchers.setMain(dispatcher) }
     afterTest { Dispatchers.resetMain() }
 
-    fun crear(api: InventarioApiService) = ProductoListaViewModel(ProductoRepository(api))
+    fun crear(api: InventarioApiService) = ProductoListaViewModel(ProductoRepository(api,
+        mockk(relaxed = true)))
     fun avanzar() = dispatcher.scheduler.advanceUntilIdle()
 
     "al crearse no consulta hasta que la pantalla llama a cargar" {

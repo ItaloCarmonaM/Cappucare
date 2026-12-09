@@ -32,7 +32,8 @@ class ProductoFormViewModelTest : StringSpec({
     afterTest { Dispatchers.resetMain() }
 
     fun crear(api: InventarioApiService, productoId: Int = 0) =
-        ProductoFormViewModel(ProductoRepository(api), productoId)
+        ProductoFormViewModel(ProductoRepository(api,
+            mockk(relaxed = true)), productoId)
 
     fun avanzar() = dispatcher.scheduler.advanceUntilIdle()
 

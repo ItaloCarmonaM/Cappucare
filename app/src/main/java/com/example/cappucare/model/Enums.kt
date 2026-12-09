@@ -1,7 +1,7 @@
 package com.example.cappucare.model
 
 // Perfiles de usuario de la aplicación
-enum class Perfil { ENCARGADO, CONSULTOR }
+enum class Perfil { ADMINISTRADOR, ENCARGADO, VENDEDOR, CONSULTOR }
 
 // Tipo de movimiento que modifica las existencias
 enum class TipoMovimiento { INGRESO, SALIDA }

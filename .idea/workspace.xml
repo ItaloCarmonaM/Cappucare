@@ -11,9 +11,26 @@
   <component name="ChangeListManager">
     <list default="true" id="75bba680-070e-4769-a5be-6fd416555b22" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/CappucareApp.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/CappucareApp.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/UsuariosApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/UsuariosApiService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/AlertasUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/AlertasUiState.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/Enums.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/Enums.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/ProductoListaUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/ProductoListaUiState.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/ProductoRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/ProductoRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/UsuarioRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/UsuarioRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/EstadoCarga.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/EstadoCarga.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/AlertasScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/AlertasScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductosScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductosScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/AlertasViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/AlertasViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/MovimientoFormViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/MovimientoFormViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/ProductoListaViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/ProductoListaViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/ExampleUnitTest.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/ProductoRepositoryTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/ProductoRepositoryTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/UsuarioRepositoryTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/UsuarioRepositoryTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoFormViewModelTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoFormViewModelTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoListaViewModelTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoListaViewModelTest.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,6 +49,9 @@
   <component name="ExternalProjectsManager">
     <system id="GRADLE">
       <state>
+        <task path="$PROJECT_DIR$">
+          <activation />
+        </task>
         <projects_view>
           <tree_state>
             <expand>
@@ -45,6 +65,13 @@
         </projects_view>
       </state>
     </system>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Class" />
+      </list>
+    </option>
   </component>
   <component name="GenerateSignedApkSettings">
     <option name="KEY_STORE_PATH" value="C:\Users\Ítalo\AndroidStudioProjects\cappucare\cappucare" />
@@ -84,6 +111,7 @@
     "ApkExportedModule": "cappucare.app",
     "CidrDebugProfileConversion": "true",
     "ExportApk.ApkPathForcappucare.app": "C:\\Users\\Ítalo\\AndroidStudioProjects\\cappucare\\app",
+    "Gradle.Tests in 'cappucare.app.unitTest'.executor": "Coverage",
     "Gradle.Tests in 'com'.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -109,7 +137,7 @@
       <recent name="C:\Users\Notebook\Downloads\Cappucare-main\Cappucare-main\Cappucare-main" />
     </key>
   </component>
-  <component name="RunManager" selected="Android App.app">
+  <component name="RunManager" selected="Gradle.Tests in 'cappucare.app.unitTest'">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="cappucare.app" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />
@@ -176,6 +204,55 @@
         <option name="Android.Gradle.BeforeRunTask" enabled="true" />
       </method>
     </configuration>
+    <configuration name="Tests in 'cappucare.app.unitTest'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":app:testDebugUnitTest" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+      <EXTENSION ID="com.intellij.execution.ExternalSystemRunConfigurationJavaExtension">
+        <extension name="coverage">
+          <pattern>
+            <option name="PATTERN" value="com.example.cappucare.data.local.*" />
+            <option name="ENABLED" value="true" />
+          </pattern>
+          <pattern>
+            <option name="PATTERN" value="com.example.cappucare.data.remote.*" />
+            <option name="ENABLED" value="true" />
+          </pattern>
+          <pattern>
+            <option name="PATTERN" value="com.example.cappucare.viewmodel.*" />
+            <option name="ENABLED" value="true" />
+          </pattern>
+          <pattern>
+            <option name="PATTERN" value="com.example.cappucare.repository.*" />
+            <option name="ENABLED" value="true" />
+          </pattern>
+          <pattern>
+            <option name="PATTERN" value="com.example.cappucare.model.*" />
+            <option name="ENABLED" value="true" />
+          </pattern>
+        </extension>
+      </EXTENSION>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <GradleProfilingDisabled>false</GradleProfilingDisabled>
+      <GradleCoverageDisabled>false</GradleCoverageDisabled>
+      <method v="2" />
+    </configuration>
     <configuration name="Tests in 'com'" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -205,6 +282,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.Tests in 'cappucare.app.unitTest'" />
         <item itemvalue="Gradle.Tests in 'com'" />
       </list>
     </recent_temporary>
@@ -218,6 +296,9 @@
       <updated>1795313342037</updated>
     </task>
     <servers />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/cappucare$Tests_in__cappucare_app_unitTest_.ic" NAME="Tests in 'cappucare.app.unitTest' Coverage Results" MODIFIED="1796774066742" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">

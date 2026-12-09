@@ -4,5 +4,6 @@ package com.example.cappucare.model
 data class AlertasUiState(
     val productos: List<Producto> = emptyList(),
     val cargando: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val desdeCache: Boolean = false
 )

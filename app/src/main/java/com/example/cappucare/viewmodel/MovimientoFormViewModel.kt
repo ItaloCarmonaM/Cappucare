@@ -47,7 +47,8 @@ class MovimientoFormViewModel(
             _estado.update { it.copy(cargando = true, errorCarga = null) }
 
             productoRepository.obtenerTodos()
-                .onSuccess { lista ->
+                .onSuccess { listado ->
+                    val lista = listado.productos
                     _estado.update { actual ->
                         // Si ya había uno elegido se mantiene, con su stock actualizado
                         val idSeleccionado = actual.producto?.id ?: productoIdInicial
