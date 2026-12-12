@@ -8,6 +8,7 @@ data class MovimientoFormUiState(
     val cantidad: String = "",
     val motivo: MotivoSalida? = null,
     val soloVenta: Boolean = false,
+    val sinPermiso: Boolean = false,
     val cargando: Boolean = false,       // Cargando la lista de productos
     val errorCarga: String? = null,      // No se pudo cargar la lista de productos
     val guardando: Boolean = false,

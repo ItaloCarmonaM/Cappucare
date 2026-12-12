@@ -1,5 +1,5 @@
 package com.example.cappucare.repository
-
+import com.example.cappucare.data.remote.RolRequest
 import com.example.cappucare.data.remote.CambioClaveRequest
 import com.example.cappucare.data.remote.LoginRequest
 import com.example.cappucare.data.remote.PerfilRequest
@@ -10,6 +10,8 @@ import com.example.cappucare.data.remote.UsuariosApiService
 import com.example.cappucare.data.remote.llamarApi
 import com.example.cappucare.model.RecuperacionResponse
 import com.example.cappucare.model.Usuario
+import com.example.cappucare.data.remote.UsuarioRequest
+import com.example.cappucare.model.Perfil
 
 // Acceso al microservicio de usuarios
 class UsuarioRepository(private val api: UsuariosApiService) {
@@ -37,4 +39,18 @@ class UsuarioRepository(private val api: UsuariosApiService) {
     // Paso 2: error 400 si el código es inválido o expiró
     suspend fun restablecerClave(correo: String, codigo: String, claveNueva: String): Result<Unit> =
         llamarApi { api.restablecer(RestablecerRequest(correo.trim(), codigo.trim(), claveNueva)) }
+    // Solo Administrador: lista de todos los usuarios
+    suspend fun obtenerTodos(): Result<List<Usuario>> =
+        llamarApi { api.obtenerUsuarios() }
+
+    // Error 409 si el correo ya está en uso
+    suspend fun crear(nombre: String, correo: String, clave: String, perfil: Perfil): Result<Usuario> =
+        llamarApi { api.crearUsuario(UsuarioRequest(nombre.trim(), correo.trim(), clave, perfil)) }
+
+    // Cambia solo el rol: reenvía nombre y correo actuales y no manda clave
+    suspend fun cambiarRol(usuario: Usuario, nuevoPerfil: Perfil): Result<Usuario> =
+        llamarApi { api.cambiarRol(usuario.id, RolRequest(nuevoPerfil)) }
+
+    suspend fun eliminar(id: Int): Result<Unit> =
+        llamarApi { api.eliminarUsuario(id) }
 }

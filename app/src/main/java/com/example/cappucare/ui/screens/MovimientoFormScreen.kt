@@ -91,7 +91,7 @@ fun MovimientoFormScreen(
 
     // El Consultor solo puede registrar ventas (RN9)
     LaunchedEffect(Unit) {
-        Sesion.usuario?.let { vm.configurarPerfil(it.perfil) }
+        vm.configurarPerfil(Sesion.perfil)
     }
 
     // Tras guardar se muestra la confirmación un momento y se vuelve atrás
@@ -106,7 +106,7 @@ fun MovimientoFormScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (Sesion.esEncargado) "Registrar movimiento" else "Registrar venta") },
+                title = { Text(if (Sesion.perfil.puedeRegistrarIngresos) "Registrar movimiento" else "Registrar venta") },
                 navigationIcon = {
                     IconButton(onClick = { mainViewModel.navigateBack() }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
@@ -120,6 +120,9 @@ fun MovimientoFormScreen(
             contentAlignment = Alignment.TopCenter
         ) {
             when {
+                estado.sinPermiso -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text("Tu perfil no puede registrar movimientos")
+                }
                 estado.cargando && estado.productos.isEmpty() -> CargandoCentrado()
 
                 errorCarga != null && estado.productos.isEmpty() ->

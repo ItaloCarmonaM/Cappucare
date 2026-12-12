@@ -11,6 +11,7 @@ sealed class Screen(val route: String) {
     data object Alertas : Screen("alertas_page")
     data object Historial : Screen("historial_page")
 
+    data object Usuarios : Screen("usuarios_page")
 
 
     // Detalle de un producto

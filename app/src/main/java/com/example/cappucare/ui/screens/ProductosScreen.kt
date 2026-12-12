@@ -84,7 +84,7 @@ fun ProductosScreen(
         },
         floatingActionButton = {
             // RN9: solo el Encargado crea productos
-            if (Sesion.esEncargado) {
+            if (Sesion.perfil.puedeEditarProductos) {
                 FloatingActionButton(
                     onClick = { mainViewModel.navigateTo(Screen.ProductoForm()) }
                 ) {

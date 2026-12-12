@@ -12,6 +12,7 @@ import com.example.cappucare.data.remote.UsuariosApiService
 import com.example.cappucare.model.Perfil
 import com.example.cappucare.model.RecuperacionResponse
 import com.example.cappucare.model.Usuario
+import com.example.cappucare.data.remote.RolRequest
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
@@ -151,5 +152,26 @@ class UsuarioRepositoryTest : StringSpec({
         val resultado = UsuarioRepository(api).restablecerClave("encargado@cappucare.cl", "000000", "nueva456")
 
         errorDe(resultado).message shouldBe "Código inválido o expirado"
+    }
+    "obtenerTodos devuelve la lista de usuarios" {
+        val api = mockk<UsuariosApiService>()
+        coEvery { api.obtenerUsuarios() } returns listOf(encargado)
+
+        UsuarioRepository(api).obtenerTodos().getOrNull() shouldBe listOf(encargado)
+    }
+
+    "cambiarRol envía solo el nuevo perfil" {
+        val api = mockk<UsuariosApiService>()
+        val editado = encargado.copy(perfil = Perfil.VENDEDOR)
+        coEvery { api.cambiarRol(1, RolRequest(Perfil.VENDEDOR)) } returns editado
+
+        UsuarioRepository(api).cambiarRol(encargado, Perfil.VENDEDOR).getOrNull() shouldBe editado
+    }
+
+    "eliminar con un error 409 informa el mensaje del servidor" {
+        val api = mockk<UsuariosApiService>()
+        coEvery { api.eliminarUsuario(1) } throws HttpFalso.error(409, "El usuario tiene movimientos")
+
+        errorDe(UsuarioRepository(api).eliminar(1)).codigo shouldBe 409
     }
 })

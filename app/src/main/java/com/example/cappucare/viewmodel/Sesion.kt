@@ -16,8 +16,9 @@ object Sesion {
     val usuario: Usuario?
         get() = _usuario.value
 
-    val esEncargado: Boolean
-        get() = usuario?.perfil == Perfil.ENCARGADO
+    // Perfil actual; sin sesión se usa el de menos permisos
+    val perfil: Perfil
+        get() = usuario?.perfil ?: Perfil.CONSULTOR
 
     fun iniciar(usuario: Usuario) {
         _usuario.value = usuario

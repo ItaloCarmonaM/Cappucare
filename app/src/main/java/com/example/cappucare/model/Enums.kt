@@ -1,8 +1,25 @@
 package com.example.cappucare.model
 
-// Perfiles de usuario de la aplicación
-enum class Perfil { ADMINISTRADOR, ENCARGADO, VENDEDOR, CONSULTOR }
+enum class Perfil(
+    val puedeEditarProductos: Boolean,      // crear, editar y eliminar productos
+    val puedeRegistrarIngresos: Boolean,    // ingresos y salidas de cualquier motivo
+    val puedeRegistrarVentas: Boolean,      // salidas por venta
+    val puedeVerHistorial: Boolean,
+    val puedeGestionarUsuarios: Boolean
+) {
+    ADMINISTRADOR(true, true, true, true, true),
+    ENCARGADO(true, true, true, true, false),
+    VENDEDOR(false, false, true, false, false),
+    CONSULTOR(false, false, false, false, false);
 
+    // Puede abrir el formulario de movimientos
+    val puedeRegistrarMovimientos: Boolean
+        get() = puedeRegistrarIngresos || puedeRegistrarVentas
+
+    // Solo puede registrar salidas por venta
+    val soloVenta: Boolean
+        get() = puedeRegistrarVentas && !puedeRegistrarIngresos
+}
 // Tipo de movimiento que modifica las existencias
 enum class TipoMovimiento { INGRESO, SALIDA }
 

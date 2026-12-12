@@ -13,24 +13,22 @@
       <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/CappucareApp.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/CappucareApp.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/ManejoErrores.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/ManejoErrores.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/UsuariosApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/data/remote/UsuariosApiService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/AlertasUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/AlertasUiState.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/Enums.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/Enums.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/ProductoListaUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/ProductoListaUiState.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/ProductoRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/ProductoRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/MovimientoFormUiState.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/model/MovimientoFormUiState.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/AppNavigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/AppNavigation.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/MovimientosNavGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/MovimientosNavGraph.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/Screen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/navigation/Screen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/UsuarioRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/repository/UsuarioRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/EstadoCarga.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/EstadoCarga.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/AlertasScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/AlertasScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/BarraNavegacion.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/components/BarraNavegacion.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/MovimientoFormScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/MovimientoFormScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductoDetalleScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductoDetalleScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductosScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/screens/ProductosScreen.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/AlertasViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/AlertasViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/utils/Etiquetas.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/ui/utils/Etiquetas.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/MovimientoFormViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/MovimientoFormViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/ProductoListaViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/ProductoListaViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/ExampleUnitTest.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/ProductoRepositoryTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/ProductoRepositoryTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/Sesion.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/cappucare/viewmodel/Sesion.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/UsuarioRepositoryTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/repository/UsuarioRepositoryTest.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoFormViewModelTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoFormViewModelTest.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoListaViewModelTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/test/java/com/example/cappucare/viewmodel/ProductoListaViewModelTest.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -40,7 +38,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\AndroidUser\avd\Medium_Phone.avd]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\isaha\.android\avd\Medium_Phone.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -69,6 +67,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Kotlin File" />
         <option value="Kotlin Class" />
       </list>
     </option>
@@ -88,12 +87,12 @@
     &quot;assignee&quot;: &quot;luciano-sepulveda&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/ItaloCarmonaM/Cappucare&quot;,
-    &quot;accountId&quot;: &quot;8beb1a59-80f1-453a-9ceb-bd4b8d0ffc76&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/ItaloCarmonaM/Cappucare.git",
+    "accountId": "7a4bb448-bf1e-4a37-aad3-379a236dade4"
   }
-}</component>
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6,
   &quot;fromUser&quot;: false
@@ -111,7 +110,7 @@
     "ApkExportedModule": "cappucare.app",
     "CidrDebugProfileConversion": "true",
     "ExportApk.ApkPathForcappucare.app": "C:\\Users\\Ítalo\\AndroidStudioProjects\\cappucare\\app",
-    "Gradle.Tests in 'cappucare.app.unitTest'.executor": "Coverage",
+    "Gradle.Tests in 'cappucare.app.unitTest'.executor": "Run",
     "Gradle.Tests in 'com'.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
@@ -137,7 +136,7 @@
       <recent name="C:\Users\Notebook\Downloads\Cappucare-main\Cappucare-main\Cappucare-main" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.Tests in 'cappucare.app.unitTest'">
+  <component name="RunManager" selected="Android App.app">
     <configuration name="app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="cappucare.app" />
       <option name="ANDROID_RUN_CONFIGURATION_SCHEMA_VERSION" value="1" />

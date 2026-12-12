@@ -69,6 +69,7 @@ fun ProductoDetalleScreen(
     wikipediaVm: WikipediaViewModel = viewModel(factory = WikipediaViewModel.Factory)
 ) {
     val estado by vm.estado.collectAsState()
+    val perfil = Sesion.perfil
     var mostrarConfirmacion by remember { mutableStateOf(false) }
     val estadoWikipedia by wikipediaVm.estado.collectAsState()
     val producto = estado.producto
@@ -96,7 +97,7 @@ fun ProductoDetalleScreen(
                 actions = {
                     // RN9: solo el Encargado edita y elimina productos
                     val p = producto
-                    if (p != null && Sesion.esEncargado) {
+                    if (p != null && perfil.puedeEditarProductos) {
                         IconButton(onClick = { mainViewModel.navigateTo(Screen.ProductoForm(p.id)) }) {
                             Icon(Icons.Default.Edit, contentDescription = "Editar producto")
                         }
@@ -163,15 +164,16 @@ fun ProductoDetalleScreen(
                         estado = estadoWikipedia,
                         onReintentar = wikipediaVm::reintentar
                     )
-                    Button(
-                        onClick = { mainViewModel.navigateTo(Screen.MovimientoForm(p.id)) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Icon(Icons.Default.SwapVert, contentDescription = null)
-                        Text(if (Sesion.esEncargado) "  Registrar movimiento" else "  Registrar venta")
+                    if (perfil.puedeRegistrarMovimientos) {
+                        Button(
+                            onClick = { mainViewModel.navigateTo(Screen.MovimientoForm(p.id)) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Default.SwapVert, contentDescription = null)
+                            Text(if (perfil.puedeRegistrarIngresos) "  Registrar movimiento" else "  Registrar venta")
+                        }
                     }
-                }
-            }
+            }   }
         }
     }
     // Confirmación antes de eliminar
@@ -214,3 +216,4 @@ private fun FilaDato(icono: ImageVector, etiqueta: String, valor: String) {
         }
     }
 }
+

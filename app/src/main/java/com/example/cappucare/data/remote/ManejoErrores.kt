@@ -17,6 +17,7 @@ suspend fun <T> llamarApi(llamada: suspend () -> T): Result<T> {
     } catch (e: HttpException) {
         Result.failure(ApiException(e.code(), leerMensaje(e)))
     } catch (e: IOException) {
+        android.util.Log.e("CAPPU_RED", "Fallo de red: ${e::class.java.name}: ${e.message}", e)
         Result.failure(ApiException(0, "No se pudo conectar con el servidor"))
     }
 }

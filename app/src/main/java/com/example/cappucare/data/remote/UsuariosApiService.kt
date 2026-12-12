@@ -42,6 +42,9 @@ interface UsuariosApiService {
     @PUT("api/usuarios/{id}/clave")
     suspend fun cambiarClave(@Path("id") id: Int, @Body request: CambioClaveRequest)
 
+    @PUT("api/usuarios/{id}/rol")
+    suspend fun cambiarRol(@Path("id") id: Int, @Body request: RolRequest): Usuario
     @DELETE("api/usuarios/{id}")
     suspend fun eliminarUsuario(@Path("id") id: Int)
+
 }

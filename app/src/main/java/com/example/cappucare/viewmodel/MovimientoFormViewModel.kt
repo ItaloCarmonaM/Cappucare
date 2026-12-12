@@ -67,8 +67,17 @@ class MovimientoFormViewModel(
 
     // El Consultor solo puede registrar ventas (RN9)
     fun configurarPerfil(perfil: Perfil) {
-        if (perfil == Perfil.CONSULTOR) {
-            _estado.update { it.copy(tipo = TipoMovimiento.SALIDA, motivo = MotivoSalida.VENTA, soloVenta = true) }
+        _estado.update {
+            when {
+                !perfil.puedeRegistrarMovimientos -> it.copy(sinPermiso = true)
+                perfil.soloVenta -> it.copy(
+                    tipo = TipoMovimiento.SALIDA,
+                    motivo = MotivoSalida.VENTA,
+                    soloVenta = true,
+                    sinPermiso = false
+                )
+                else -> it.copy(soloVenta = false, sinPermiso = false)
+            }
         }
     }
 
@@ -121,6 +130,7 @@ class MovimientoFormViewModel(
 
     // Valida y registra el movimiento; entrega el resultado para notificar
     fun registrar(usuario: Usuario, onExito: (ResultadoMovimiento) -> Unit) {
+        if (_estado.value.sinPermiso) return
         if (_estado.value.guardando) return
         if (!validarFormulario()) return
         val e = _estado.value

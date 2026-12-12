@@ -21,7 +21,8 @@ import com.example.cappucare.viewmodel.Sesion
 private val rutasConBarra = listOf(
     Screen.Productos.route,
     Screen.Alertas.route,
-    Screen.Historial.route
+    Screen.Historial.route,
+    Screen.Usuarios.route
 )
 
 @Composable
