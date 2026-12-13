@@ -1,18 +1,19 @@
 # CappuCare
 
 Aplicación móvil Android para el control de existencias de productos e insumos médicos de **Cappucare**.
-La app se conecta a dos microservicios propios desarrollados en Spring Boot y consume una API externa
-(Wikipedia) para mostrar información de referencia de cada producto.
+La app se conecta a dos microservicios propios desarrollados en Spring Boot guarda una copia local de los
+productos con Room para consultarlos sin conexión y consume una API externa (Wikipedia) para mostrar
+información de referencia de cada producto.
 
 Repositorio de los microservicios: https://github.com/ItaloCarmonaM/backend-cappucare
 
 ## Integrantes
 
-| Nombre | Rol en el proyecto                                                                                       |
-|---|----------------------------------------------------------------------------------------------------------|
-| Ítalo Carmona | Microservicios, capa remota con Retrofit, repositorios y pruebas de repositorios                         |
-| Isahac Zapata | Login, lista, detalle y formulario de producto, API externa (Wikipedia) y sus pruebas       |
-| Luciano | Formulario de movimiento, historial, alertas, notificaciones, vibración y sus pruebas |
+| Nombre | Rol en el proyecto |
+|---|---|
+| Ítalo Carmona | Microservicios, capa remota con Retrofit, repositorios y pruebas de repositorios |
+| Isahac Zapata | Login, lista, detalle y formulario de producto, API externa (Wikipedia) y sus pruebas |
+| Luciano Sepulveda | Formulario de movimiento, historial, alertas, notificaciones, vibración y sus pruebas |
 
 ## Contexto
 
@@ -25,26 +26,35 @@ Todo el trabajo usa **datos ficticios**. No se utilizan bases de datos, credenci
 
 ## Alcance
 
-**Incluye:** Login con perfiles, gestión de productos, registro de movimientos, historial,
-alertas de stock bajo (notificación, vibración y aviso en pantalla), microservicios con base de datos
-y consulta de información de referencia en Wikipedia.
+**Incluye:** inicio de sesión con cuatro perfiles, gestión de productos, registro de movimientos, historial,
+alertas de stock bajo (notificación, vibración y aviso en pantalla), gestión de usuarios para el Administrador,
+copia local de productos para uso sin conexión, microservicios con base de datos y consulta de información de
+referencia en Wikipedia.
 
-**No incluye:** Integración con sistemas de ventas, compras o facturación. La gestión de usuarios (crear, editar y
-eliminar) está disponible en el microservicio `ms-usuarios`, pero la app solo utiliza su inicio de sesión.
+**No incluye:**
+- Integración con sistemas de ventas, compras o facturación.
+- Lectura de códigos QR o de barras con la cámara.
 
 ## Perfiles de usuario
 
 | Perfil | Permisos |
 |---|---|
-| **Encargado** | Crear y editar productos, registrar ingresos y salidas, ver historial y alertas. |
-| **Consultor** | Consultar disponibilidad y alertas, y registrar salidas por venta. No ve el historial. |
+| **Administrador** | Todo lo del Encargado, más la gestión de usuarios (crear, cambiar rol y eliminar). |
+| **Encargado** | Crear, editar y eliminar productos, registrar ingresos y salidas de cualquier motivo, ver historial y alertas. |
+| **Vendedor** | Registrar salidas por venta, consultar disponibilidad y alertas. No ve el historial. |
+| **Consultor** | Solo consultar disponibilidad y alertas. |
+
+El menú inferior se adapta al perfil: el historial lo ven Administrador y Encargado, y la pestaña Usuarios solo el
+Administrador. Un Administrador no puede cambiar su propio rol ni eliminarse a sí mismo.
 
 ## Usuarios de prueba
 
 | Nombre | Correo | Clave | Perfil |
 |---|---|---|---|
+| Ana Rojas | admin@cappucare.cl | cappu123 | Administrador |
 | María González | encargado@cappucare.cl | cappu123 | Encargado |
-| Pedro Soto | consultor@cappucare.cl | cappu123 | Consultor |
+| Pedro Soto | vendedor@cappucare.cl | cappu123 | Vendedor |
+| Camila Torres | consultor@cappucare.cl | cappu123 | Consultor |
 
 La primera vez que se inician los microservicios se cargan datos ficticios: 8 productos (disponibles, en stock bajo
 y agotados) y algunos movimientos de ejemplo.
@@ -53,14 +63,16 @@ y agotados) y algunos movimientos de ejemplo.
 
 -  RF1. Inicio de sesión con perfil (microservicio de usuarios)
 -  RF2. Listado y búsqueda de productos con su estado de stock
--  RF3. Creación y edición de productos (solo Encargado)
--  RF4. Registro de ingresos de mercadería (solo Encargado)
--  RF5. Registro de salidas con motivo
--  RF6. Historial de movimientos
+-  RF3. Creación, edición y eliminación de productos (Administrador y Encargado)
+-  RF4. Registro de ingresos de mercadería (Administrador y Encargado)
+-  RF5. Registro de salidas con motivo (el Vendedor solo por venta)
+-  RF6. Historial de movimientos (Administrador y Encargado)
 -  RF7. Vista de productos en stock bajo o agotados
 -  RF8. Notificación al alcanzar el nivel mínimo
 -  RF9. Persistencia de datos en base de datos mediante microservicios
 -  RF10. Información de referencia del producto desde Wikipedia
+-  RF11. Gestión de usuarios: listar, crear, cambiar rol y eliminar (solo Administrador)
+-  RF12. Copia local de productos con Room: sin conexión se muestran los últimos datos guardados
 
 ### Recursos nativos
 
@@ -92,30 +104,45 @@ El proyecto usa el patrón **MVVM** en la app y dos microservicios independiente
 
 ```
 App Android (Kotlin + Compose)
-   Screens → ViewModel → Repository → Retrofit
-                                         │
-              ┌──────────────────────────┼──────────────────────────┐
-              ▼                          ▼                          ▼
-       ms-usuarios (8081)        ms-inventario (8082)        API Wikipedia
-       Spring Boot + H2          Spring Boot + H2            (API externa)
+   Screens → ViewModel → Repository ──┬── Retrofit
+                                      └── Room (copia local de productos)
+                                              │
+              ┌───────────────────────────────┼──────────────────────────┐
+              ▼                               ▼                          ▼
+       ms-usuarios (8081)             ms-inventario (8082)         API Wikipedia
+       Spring Boot + H2               Spring Boot + H2             (API externa)
 ```
 El patrón **MVVM** separa la interfaz de la lógica y de los datos:
 
 | Capa (app) | Responsabilidad | Ejemplos |
 |---|---|---|
-| Model | Datos de la aplicación | `Producto`, `Movimiento`, `Usuario` |
+| Model | Datos de la aplicación y estados de pantalla | `Producto`, `Movimiento`, `Usuario`, `ProductoFormUiState` |
 | Screens y Composables | Dibujan la interfaz y reenvían las acciones del usuario | `ProductosScreen`, `CampoTexto` |
 | ViewModel | Estado de la pantalla (`StateFlow`), validaciones y lógica | `ProductoFormViewModel`, `MovimientoFormViewModel` |
-| Repository | Único acceso a los datos; convierte los errores de red en `Result` | `ProductoRepository`, `MovimientoRepository` |
+| Repository | Único acceso a los datos; convierte los errores de red en `Result` y decide si usar el caché | `ProductoRepository`, `MovimientoRepository` |
 | Remote (Retrofit) | Define los endpoints y la configuración de red | `InventarioApiService`, `RetrofitInstance` |
+| Local (Room) | Copia local de los productos | `AppDatabase`, `ProductoDao`, `ProductoEntity` |
 
 El flujo es unidireccional: la pantalla envía eventos al ViewModel, el ViewModel consulta al repositorio y expone un
 estado (cargando, éxito o error) que la pantalla observa.
+
+### Persistencia local (Room)
+
+El servidor es la fuente de verdad y Room es una copia para ver los productos sin conexión:
+
+- Cuando el servidor responde, el repositorio guarda los datos en Room (la lista completa se reemplaza en una sola transacción).
+- Solo la falta de conexión usa el caché; un error del servidor se informa tal cual.
+- Si se muestra el caché, la pantalla indica "Sin conexión: mostrando los últimos datos guardados".
+- Las escrituras (crear, editar, eliminar) y el detalle siempre necesitan al servidor.
+- La base está en `version = 1` sin migraciones: si se cambian las columnas de `ProductoEntity`, hay que subir la versión o reinstalar la app.
+
 
 ## Tecnologías
 
 **App móvil**
 - Kotlin, Jetpack Compose y Material 3
+- Navigation Compose y Window Size Classes (diseño adaptable)
+- Room (copia local de productos)
 - Retrofit y Gson (consumo de microservicios y API externa)
 - Notificaciones y vibración de Android
 - Pruebas: Kotest, JUnit 5 y MockK
@@ -132,11 +159,17 @@ URL base desde el emulador: `http://10.0.2.2:8081/`
 | Método | Endpoint | Cuerpo | Respuesta |
 |---|---|---|---|
 | POST | `/api/auth/login` | `{ "correo", "clave" }` | Usuario |
+| POST | `/api/auth/registro` | `{ "nombre", "correo", "clave" }` | Usuario (perfil `CONSULTOR`) |
+| POST | `/api/auth/recuperar` | `{ "correo" }` | `{ "mensaje", "codigo" }` |
+| POST | `/api/auth/restablecer` | `{ "correo", "codigo", "claveNueva" }` | 204 |
 | GET | `/api/usuarios` | — | Lista de usuarios |
 | GET | `/api/usuarios/{id}` | — | Usuario |
 | POST | `/api/usuarios` | `{ "nombre", "correo", "clave", "perfil" }` | Usuario |
 | PUT | `/api/usuarios/{id}` | `{ "nombre", "correo", "clave", "perfil" }` | Usuario |
-| DELETE | `/api/usuarios/{id}` | — | 204 |
+| PUT | `/api/usuarios/{id}/perfil` | `{ "nombre", "correo" }` | Usuario |
+| PUT | `/api/usuarios/{id}/rol` | `{ "perfil" }` | Usuario |
+| PUT | `/api/usuarios/{id}/clave` | `{ "claveActual", "claveNueva" }` | 204 |
+| DELETE | `/api/usuarios/{id}` | — | 204 (409 si es el último administrador) |
 
 ```json
 { "id": 1, "nombre": "María González", "correo": "encargado@cappucare.cl", "perfil": "ENCARGADO" }
@@ -164,16 +197,16 @@ URL base desde el emulador: `http://10.0.2.2:8082/`
   "descripcion": "Caja de 100 unidades", "categoria": "Protección", "cantidad": 120,
   "unidadMedida": "caja", "nivelMinimo": 30, "ubicacion": "Bodega A - Estante 1"
 }
- 
+
 // POST /api/movimientos (el motivo solo aplica a salidas; la fecha la asigna el servidor)
 {
   "productoId": 6, "usuarioId": 1, "usuarioNombre": "María González",
   "tipo": "SALIDA", "cantidad": 2, "motivo": "VENTA"
 }
- 
+
 // Respuesta de POST /api/movimientos
 { "producto": { "...": "producto actualizado" }, "alcanzoNivelMinimo": true }
- 
+
 // Elemento de GET /api/movimientos (fecha en milisegundos)
 {
   "movimiento": { "id": 1, "productoId": 6, "usuarioId": 1, "tipo": "SALIDA", "cantidad": 2, "motivo": "VENTA", "fecha": 1763500000000 },
@@ -182,7 +215,8 @@ URL base desde el emulador: `http://10.0.2.2:8082/`
 }
 ```
 
-**Valores permitidos:** `perfil` = `ENCARGADO` | `CONSULTOR` · `tipo` = `INGRESO` | `SALIDA` ·
+**Valores permitidos:** `perfil` = `ADMINISTRADOR` | `ENCARGADO` | `VENDEDOR` | `CONSULTOR` ·
+`tipo` = `INGRESO` | `SALIDA` ·
 `motivo` = `VENTA` | `PRODUCTO_VENCIDO` | `PRODUCTO_DANADO` | `CORRECCION_STOCK`.
 
 Los errores de ambos microservicios responden `{ "mensaje": "..." }`; la app muestra ese mensaje al usuario.
@@ -201,20 +235,22 @@ microservicios: si falla, el resto de la pantalla sigue funcionando.
 
 ```
 app/src/main/java/com/example/cappucare/
-├── CappucareApp.kt   Application: repositorios y canal de notificaciones
+├── CappucareApp.kt   Application: repositorios, base de datos y canal de notificaciones
 ├── MainActivity.kt   Actividad única; solicita el permiso de notificaciones
-├── model/            Modelos de datos, enums y estados de formulario
-├── data/remote/      Retrofit: servicios de la API, solicitudes, manejo de errores y RetrofitInstance
+├── data/
+│   ├── local/        Room: AppDatabase, ProductoDao y ProductoEntity
+│   └── remote/       Retrofit: servicios de la API, solicitudes, manejo de errores y RetrofitInstance
+├── model/            Modelos de datos, enums y estados de pantalla
 ├── repository/       Repositorios de usuarios, productos, movimientos y Wikipedia
 ├── viewmodel/        ViewModels, sesión y validaciones (validacion/Validadores)
 ├── navigation/       Rutas, eventos de navegación y NavHost dividido por módulo
 ├── notification/     Notificaciones y vibración
 └── ui/
-    ├── components/   Campos de texto, selector, chip de estado, tarjeta de producto y menú inferior
+    ├── components/   Campos de texto, selector, chip de estado, tarjetas y menú inferior
     ├── screens/      Pantallas de la aplicación
     ├── theme/        Colores, tipografía y tema
     └── utils/        Window Size Classes y textos de enums
-
+ 
 app/src/main/res/xml/network_security_config.xml   Direcciones permitidas para tráfico HTTP
 app/src/test/java/    Pruebas unitarias (Kotest, JUnit 5 y MockK)
 docs/                 Capturas para este README (pruebas, APK y llave)
@@ -245,6 +281,25 @@ git clone https://github.com/ItaloCarmonaM/backend-cappucare.git
 
 > El emulador accede al computador mediante `10.0.2.2`, que es la dirección que usa la app por defecto.
 
+## Pruebas unitarias
+
+Las pruebas cubren la lógica de los ViewModel, los repositorios, los validadores, la sesión y los perfiles.
+Usan **Kotest** (estilo `StringSpec`), **MockK** para simular los servicios de red y el DAO, y
+`StandardTestDispatcher` para controlar las corrutinas. No necesitan servidor ni emulador.
+
+| Carpeta | Qué se prueba |
+|---|---|
+| `data/remote` | `llamarApi` y `MensajesApi`: conversión de errores de red |
+| `model` | `Perfil` (permisos por rol) y `Producto.estado` (RN7) |
+| `repository` | Usuarios, productos (incluido el caché Room), movimientos y Wikipedia |
+| `viewmodel` | Login, lista, formulario de producto, formulario de movimiento, historial, alertas, usuarios, sesión, navegación y validadores |
+
+Para ejecutarlas:
+
+```bash
+./gradlew test
+```
+
 ### Cobertura
 
 <img width="1890" height="836" alt="image" src="https://github.com/user-attachments/assets/358c36be-9d26-4978-be9d-5c8a72f3e629" />
@@ -270,8 +325,9 @@ Llave .jks
 - **Commits:** mensajes técnicos que describen el cambio realizado.
 - **Repositorios:** `Cappucare` (app) y `backend-cappucare` (microservicios).
 
-## Posibles mejoras para el futuro
+## Limitaciones y posibles mejoras
 
-- Autenticación con token (JWT) en los microservicios.
+- Autenticación con token (JWT) en los microservicios y control de perfiles también en el servidor.
+- Pantallas de registro, recuperación de contraseña y edición de perfil (el backend ya las soporta).
 - Integración con procesos de ventas, compras, facturación o administración comercial.
 - Lectura de códigos QR o de barras con la cámara para identificar productos.
